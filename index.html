@@ -1906,6 +1906,15 @@
             saveFormDraft();
         }
 
+        function selectTier(id) {
+            const found = TIERS.find(t => t.id === id);
+            if (!found) return;
+            selectedTier = found;
+            renderTiers();
+            calculateTotal();
+            saveFormDraft();
+        }
+
         function toggleMutation(id) {
             if (selectedMutations.has(id)) selectedMutations.delete(id);
             else selectedMutations.add(id);
